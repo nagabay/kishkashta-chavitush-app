@@ -88,7 +88,7 @@ function finish(){
  $("endBox").innerHTML=`<div class="stars">${[0,1,2].map(i=>`<em style="animation-delay:${.15+i*.18}s">${i<s?"★":"☆"}</em>`).join("")}</div><h2>${s===3?"מושלם!":s===2?"כל הכבוד!":"עברת את השלב!"}</h2><div class="bub down" style="--tail:46%"></div><div class="fig" data-fig="${P.ch}" style="--w:180px"></div>
  <div class="acts">${next!==null?`<button class="btn3d" id="nextLv">לשלב ${next+1}</button>`:""}${newBoss?`<button class="btn3d r" id="toBoss">נפתח: תמונה מהעבר!</button>`:""}<button class="btn3d w" id="again">שוב את השלב</button><button class="btn3d w" id="toTrack">חזרה למפה</button></div>`;
  mountFigs($("endBox"));
- talk($("endBox").querySelector(".bub"),P.ch,s===3?pick(c.ok):P.ch==="k"?"לא רע. בפעם הבאה – בלי טעויות, כמוני.":"עשינו את זה! רוצה לנסות להשיג שלושה כוכבים?");
+ talk($("endBox").querySelector(".bub"),P.ch,s===3?pick(c.ok):P.ch==="k"?"מה? רק כמה כוכבים? בפעם הבאה – בלי טעויות, כמוני.":"עשינו את זה! רוצה לנסות להשיג שלושה כוכבים?");
  setTimeout(()=>{anim($("endBox").querySelector(".fig"),"hop");confetti(s*50);beep(true)},300);
  $("nextLv")&&($("nextLv").onclick=()=>start(g,l+1));$("toBoss")&&($("toBoss").onclick=boss);
  $("again").onclick=()=>start(g,l);$("toTrack").onclick=()=>track(curCh);
@@ -156,7 +156,7 @@ function path(){
  const end=(win,bump)=>{
   busy=false;pr();
   if(win){P.res=[P.miss?0:1];dots();if(prog.length>m.best)P.miss=Math.max(P.miss,1);react(true,prog.length>m.best?"הגעתי לביצה! אבל יש דרך קצרה יותר...":"הגעתי לביצה! איזה כיף!");setTimeout(finish,1500)}
-  else{P.miss++;react(false,bump?"בום! נתקלתי במשהו. בוא נתקן את החיצים.":"עוד לא הגעתי לביצה. נוסיף חיצים?");setTimeout(()=>draw(m.s),800)}
+  else{P.miss++;react(false,bump?"בום! נתקלתי במשהו. טוב שהמפתח שלי עוד במקום. בוא נתקן את החיצים.":"עוד לא הגעתי לביצה. נוסיף חיצים?");setTimeout(()=>draw(m.s),800)}
  };
 }
 // ---- boss
