@@ -198,6 +198,7 @@ $("aboutBtn").onclick=()=>{syncTog();$("about").classList.add("on")};
 $("closeAbout").onclick=()=>{$("about").classList.remove("on");home()};
 $("demoTog").onclick=()=>{S.demo=!S.demo;save();syncTog()};
 $("resetBtn").onclick=()=>{S={stars:{},demo:S.demo};save();$("resetBtn").textContent="אופס ✓"};
+if(location.hash==="#demo")S.demo=true; // קישור למציגים: כל השלבים פתוחים
 mountFigs($("v-home"));
 const intro=$("intro");
 const endIntro=()=>{if(intro.classList.contains("out"))return;intro.classList.add("out");setTimeout(()=>intro.remove(),600);home()};
