@@ -1,0 +1,132 @@
+/* VOICE: a Saturday-morning kids' show – loud colour, big friendly type, the hosts talk to you
+   IDEA: a TV studio set; the two figures stand on the stage and speak in comic bubbles
+   PICTURE: illustrated scenery per screen (studio, garden, kitchen) with the figures on pedestals
+   COLOUR and TYPE: sky blue, sunshine yellow, cactus green, tomato red; Secular One + Rubik
+   LAYOUT: one phone-width column, scene on top, board below, the host beside the board */
+:root{color-scheme:light dark;--sky1:light-dark(#6fd3ff,#1a2350);--sky2:light-dark(#c9f1ff,#3b2f63);--ink:#1d1b2c;--paper:#fffdf6;--soft:#6b6478;--k:#2f9b55;--kd:#1c6b39;--c:#ffb703;--cd:#c27f00;--red:#ef4b3c;--rd:#b8302a;--line:#efe6d3;--blue:#3a86ff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:linear-gradient(var(--sky1),var(--sky2));background-attachment:fixed;color:var(--ink);font:17px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:"Secular One",Rubik,sans-serif;font-weight:400;margin:0;line-height:1.08;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.app{max-width:500px;margin:0 auto;min-height:100vh;position:relative;overflow:hidden}
+.view{display:none;min-height:100vh;position:relative;padding-bottom:28px}.view.on{display:block;animation:in .3s ease}
+@keyframes in{from{opacity:0;transform:scale(.98)}}
+.scene{position:absolute;inset:0 0 auto;height:420px;z-index:0;pointer-events:none}
+.scene svg{width:100%;height:100%;display:block}
+.wrap{position:relative;z-index:1;padding:14px 14px 0}
+.btn3d{border-radius:18px;font:22px "Secular One";padding:12px 18px;min-height:56px;background:var(--b,var(--k));color:#fff;box-shadow:0 6px 0 var(--bd,var(--kd)),0 10px 18px rgba(0,0,0,.18);transition:transform .08s,box-shadow .08s}
+.btn3d:active{transform:translateY(5px);box-shadow:0 1px 0 var(--bd,var(--kd))}
+.btn3d.y{--b:var(--c);--bd:var(--cd);color:#2b1d00}.btn3d.r{--b:var(--red);--bd:var(--rd)}.btn3d.w{--b:#fff;--bd:#d9cfbb;color:var(--ink)}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.round{width:48px;height:48px;border-radius:50%;background:#fff;box-shadow:0 4px 0 #d9cfbb;font-size:22px;font-weight:800;display:grid;place-items:center}
+.pill{background:#fff;border-radius:99px;padding:6px 14px;font-weight:800;box-shadow:0 4px 0 #d9cfbb;white-space:nowrap}
+.note{font-size:13px;color:var(--soft);text-align:center;margin:16px 0 0}
+/* figure + comic bubble */
+.fig{position:relative;display:flex;flex-direction:column;align-items:center}
+.fig .body{position:relative;width:var(--w,120px);aspect-ratio:2/3;display:flex;align-items:flex-end;justify-content:center;cursor:pointer}
+.fig img{width:100%;height:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 8px 6px rgba(0,0,0,.25));position:relative;z-index:1}
+.fig .ph{position:absolute;inset:6% 8% 4%;border-radius:18px;background:var(--pc);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px;box-shadow:inset 0 0 0 4px rgba(255,255,255,.5),0 8px 0 rgba(0,0,0,.18)}
+.fig .ph b{font:clamp(22px,6vw,30px) "Secular One"}.fig .ph small{font-size:11px;line-height:1.2;opacity:.9;margin-top:4px}
+.fig.noimg img{display:none}.fig.noimg .ph{display:flex}
+.fig .base{width:calc(var(--w,120px)*1.05);height:22px;margin-top:-10px;border-radius:50%;background:radial-gradient(ellipse at 50% 35%,#fff 0 30%,#d8cdb8 31% 60%,#b9ab92 61%);box-shadow:0 8px 10px rgba(0,0,0,.2)}
+.fig.hop .body{animation:hop .5s ease}.fig.nope .body{animation:nope .45s ease}
+@keyframes hop{30%{transform:translateY(-22px)}60%{transform:translateY(0)}80%{transform:translateY(-6px)}}
+@keyframes nope{20%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}80%{transform:rotate(-2deg)}}
+.bub{position:relative;background:#fff;border:3px solid var(--ink);border-radius:22px;padding:10px 14px;font-weight:600;font-size:17px;line-height:1.35;box-shadow:4px 5px 0 var(--ink);min-height:52px}
+.bub.pop{animation:pop .28s cubic-bezier(.3,1.6,.6,1)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.bub::after{content:"";position:absolute;width:18px;height:18px;background:#fff;border:3px solid var(--ink);border-top:0;border-left:0}
+.bub.down::after{bottom:-11px;inset-inline-start:var(--tail,30%);transform:rotate(45deg)}
+.bub.side::after{top:22px;inset-inline-end:-11px;transform:rotate(-45deg)}
+.bub.side-l::after{top:22px;inset-inline-start:-11px;transform:rotate(135deg)}
+.bub .who{display:block;font:13px "Secular One";color:var(--wc);margin-bottom:2px}
+.marq{margin:44px auto 0;width:min(92%,380px);background:var(--red);border-radius:22px;padding:14px 10px 12px;text-align:center;color:#fff;box-shadow:0 8px 0 var(--rd);position:relative}
+      .marq::before{content:"";position:absolute;inset:6px;border-radius:16px;border:3px dotted #ffe8a3}
+      .marq h1{font-size:clamp(32px,9vw,42px);text-shadow:0 3px 0 var(--rd)}
+      .marq p{margin:0;font-weight:600;color:#ffe8a3}
+      .stage{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:22px;align-items:end}
+      .stage .col{display:flex;flex-direction:column;align-items:center;gap:10px}
+      .stage .bub{width:100%;font-size:15px}
+      .stage .btn3d{width:100%;font-size:19px}
+      .bossC{margin-top:18px;width:100%;display:flex;align-items:center;gap:12px;text-align:start;background:var(--ink);color:#fff;border-radius:22px;padding:12px 14px;box-shadow:0 6px 0 #000}
+      .bossC .ic{width:56px;height:56px;border-radius:16px;background:var(--c);display:grid;place-items:center;flex:none;font:26px "Secular One";color:var(--ink)}
+      .bossC b{font:20px "Secular One";font-weight:400;display:block}.bossC span span{font-size:14px;opacity:.85}
+      .bossC.lock{opacity:.55}
+      .about{display:block;margin:12px auto 0;padding:10px;color:var(--ink);text-decoration:underline;font-size:15px}
+.map{position:relative;margin-top:16px;background:var(--paper);border-radius:26px;padding:16px 14px 10px;box-shadow:0 8px 0 rgba(0,0,0,.12)}
+.map h3{font-size:22px}.map .sk{font-size:14px;color:var(--soft);margin-bottom:10px}
+.path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px;position:relative}
+.path::before{content:"";position:absolute;top:36px;inset-inline:16%;border-top:6px dotted var(--line)}
+.node{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:800}
+.node i{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font:28px "Secular One";font-style:normal;background:#fff;border:4px solid var(--line);box-shadow:0 5px 0 var(--line);transition:transform .1s}
+.node:active i{transform:translateY(4px);box-shadow:none}
+.node.done i{background:var(--nc);border-color:var(--ncd);box-shadow:0 5px 0 var(--ncd);color:#fff}
+.node span{font-size:15px;color:var(--cd);letter-spacing:1px}
+.host{display:flex;align-items:flex-end;gap:8px;margin-top:62px}
+.host .bub{flex:1;margin-bottom:60px}
+.coach{display:flex;align-items:flex-end;gap:6px;margin:10px 0 6px}
+.coach .bub{flex:1;margin-bottom:46px;font-size:17px}
+.board{background:var(--paper);border-radius:26px;padding:16px 14px;box-shadow:0 8px 0 rgba(0,0,0,.12);position:relative}
+.dots{display:flex;gap:6px;justify-content:center;margin-bottom:12px}
+.dots i{width:30px;height:10px;border-radius:5px;background:var(--line)}.dots i.ok{background:var(--k)}.dots i.bad{background:var(--red)}.dots i.now{background:var(--c)}
+.big{font-size:80px;text-align:center;line-height:1.15;margin:0 0 6px;filter:drop-shadow(0 6px 4px rgba(0,0,0,.15))}
+.q{text-align:center;font:28px "Secular One";margin:0 0 14px}
+.opts{display:grid;gap:10px}.opts.g2{grid-template-columns:1fr 1fr}.opts.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.opt{min-height:66px;border-radius:18px;background:#fff;border:3px solid var(--line);font-size:30px;font-weight:600;box-shadow:0 5px 0 var(--line);transition:transform .08s}
+.opt:active{transform:translateY(4px);box-shadow:none}
+.opt.ok{border-color:var(--k);background:#dff5e6;box-shadow:0 5px 0 var(--k)}.opt.bad{border-color:var(--red);background:#ffe3df;animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.seq{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;min-height:96px;align-items:center;margin:4px 0 14px}
+.seq span{width:62px;height:62px;border-radius:16px;background:var(--line);display:grid;place-items:center;font-size:36px}
+.seq span.hero{width:100px;height:100px;font-size:60px;background:#fff;border:4px solid var(--c);animation:pop .25s}
+.timer{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-bottom:12px}.timer i{display:block;height:100%;background:var(--c);transition:width .3s}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;aspect-ratio:1;margin-bottom:12px;direction:ltr;background:#a9d98a;padding:6px;border-radius:18px}
+.grid div{border-radius:10px;background:#c6eba9;display:grid;place-items:center;font-size:clamp(22px,7vw,32px)}
+.grid .rock{background:#9c8a72}
+.grid b{width:80%;aspect-ratio:1;border-radius:50%;background:var(--c);border:3px solid var(--cd);display:grid;place-items:center;font:clamp(16px,5vw,22px) "Secular One";color:#2b1d00}
+.prg{display:flex;flex-wrap:wrap;gap:6px;min-height:54px;padding:6px;border:3px dashed var(--line);border-radius:16px;margin-bottom:10px;direction:ltr}
+.prg span{width:38px;height:38px;border-radius:10px;background:var(--c);color:#2b1d00;display:grid;place-items:center;font-size:22px;font-weight:800}
+.prg span.run{background:var(--k);color:#fff}
+.pad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;direction:ltr}
+.pad button{min-height:58px;border-radius:16px;background:#fff;border:3px solid var(--line);box-shadow:0 5px 0 var(--line);font-size:26px;font-weight:800}
+.row{display:flex;gap:8px;margin-top:10px}.row button{flex:1}
+.puz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;aspect-ratio:4/3;background:var(--ink);padding:4px;border-radius:16px}
+.puz button{background-size:300% 300%;border-radius:6px;transition:transform .15s}
+.puz button.sel{transform:scale(.86);outline:4px solid var(--c)}
+.reel{aspect-ratio:4/3;border-radius:28px;background:#111;border:14px solid #7a4b2a;box-shadow:0 8px 0 #4e2f19;display:grid;place-items:center;color:#eee;text-align:center;padding:16px;position:relative;overflow:hidden}
+.reel .bar{position:absolute;bottom:0;right:0;height:6px;background:var(--red);width:0}
+.reel.playing::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 2px,transparent 2px 4px);animation:fl .15s infinite}
+@keyframes fl{50%{opacity:.4}}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:20;width:100%;height:100%}
+.endbox{text-align:center;padding-top:30px}
+.endbox .stars{font-size:56px;letter-spacing:4px;color:var(--c);text-shadow:0 4px 0 var(--cd)}
+.endbox .stars em{display:inline-block;font-style:normal;animation:pop .4s cubic-bezier(.3,1.6,.6,1) backwards}
+.endbox h2{font-size:38px;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.25);margin:4px 0 10px}
+.endbox .fig{margin:6px auto 0}.endbox .bub{max-width:330px;margin:0 auto 4px}
+.endbox .acts{display:grid;gap:12px;margin-top:20px}
+.modal{position:fixed;inset:0;background:rgba(29,27,44,.55);display:none;z-index:30;padding:20px 14px;overflow:auto}
+.modal.on{display:block}.modal .in{max-width:460px;margin:0 auto;background:var(--paper);border-radius:26px;padding:20px 18px;box-shadow:0 10px 0 rgba(0,0,0,.2)}
+.modal h2{font-size:28px;margin-bottom:8px}.modal li{margin-bottom:6px}
+.tog{display:flex;align-items:center;justify-content:space-between;gap:10px;border:3px solid var(--line);border-radius:16px;padding:10px 12px;margin:12px 0}
+.tog button{min-width:70px;min-height:44px;border-radius:12px;background:var(--line);font-weight:800}.tog button.on{background:var(--k);color:#fff}
+/* ---- intro: "כאן חינוכית מציגים" */
+.intro{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 40%,#2c2370,#120c33 70%);color:#fff;display:grid;place-items:center;overflow:hidden;cursor:pointer;transition:opacity .5s}
+.intro.out{opacity:0;pointer-events:none}
+.intro-noise{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 2px,transparent 2px 4px);animation:tvon .7s ease-out both}
+@keyframes tvon{0%{transform:scaleY(.004);background-color:#fff}40%{transform:scaleY(.004)}100%{transform:none;background-color:transparent}}
+.intro-c{text-align:center;padding:0 20px}
+.intro-kan{font:clamp(46px,14vw,72px) "Secular One";letter-spacing:1px;animation:kan .9s cubic-bezier(.3,1.5,.6,1) .7s both;text-shadow:0 0 30px rgba(120,200,255,.6)}
+@keyframes kan{from{transform:scale(.3);opacity:0;filter:blur(8px)}}
+.intro-pres{font:600 clamp(22px,6vw,30px) Rubik;color:#9fd8ff;margin-top:6px;animation:fade .6s ease 1.5s both}
+.intro-title{font:clamp(34px,10vw,52px) "Secular One";margin-top:26px;color:var(--c);text-shadow:0 4px 0 var(--rd);animation:kan .8s cubic-bezier(.3,1.6,.6,1) 2.3s both}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+.intro-skip{position:absolute;top:18px;inset-inline-start:18px;font-size:13px;opacity:.6}
+.intro-credit{position:absolute;bottom:max(22px,env(safe-area-inset-bottom));inset-inline:0;justify-content:center;color:#cfc8f5;animation:fade .6s ease 1.2s both}
+.credit{display:flex;align-items:center;gap:6px;font-size:12px;letter-spacing:.5px;direction:ltr}
+.credit img{height:18px;width:auto}
+.credit b{font:13px "Secular One";letter-spacing:1px}
+.foot{position:relative;z-index:1;padding:8px 0 22px}.foot .credit{justify-content:center;color:var(--ink);opacity:.75}.foot .note{margin-top:4px}
+.opts.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.opts.g3 .opt{font-size:clamp(22px,7vw,30px)}
