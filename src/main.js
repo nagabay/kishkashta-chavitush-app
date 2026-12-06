@@ -61,7 +61,7 @@ function track(ch){
  curCh=ch;show("track");
  $("trackScene").innerHTML=ch==="k"?SC.garden:SC.kitchen;
  $("trackStars").textContent=`★ ${tStars(ch)} / 18`;
- $("trackHost").innerHTML=`<div class="fig" data-fig="${ch}" style="--w:110px"></div><div class="bub side-l" id="trackBub"></div>`;
+ $("trackHost").innerHTML=`<div class="fig" data-fig="${ch}" style="--w:124px"></div><div class="bub side-l" id="trackBub"></div>`;
  mountFigs($("trackHost"));talk($("trackBub"),ch,TRACK_HELLO[ch]);
  $("maps").innerHTML=GAMES[ch].map(g=>`<div class="map" style="margin-top:14px"><h3>${g.name}</h3><div class="sk">${g.desc} · <b>${g.skill}</b></div><div class="path">${[0,1,2].map(l=>{const s=st(g.id,l);return `<button class="node ${s?"done":""}" style="--nc:${CH[ch].col};--ncd:${CH[ch].dk}" data-g="${g.id}" data-l="${l}" aria-label="${g.name} שלב ${l+1}"><i>${l+1}</i><span>${"★".repeat(s)}${"☆".repeat(3-s)}</span></button>`}).join("")}</div></div>`).join("");
 }
@@ -73,7 +73,7 @@ function react(ok,custom){beep(ok);anim(coachFig(),ok?"hop":"nope");say(custom||
 function dots(){$("dots").innerHTML=P.res.map((r,i)=>`<i class="${r===1?"ok":r===0?"bad":i===P.i?"now":""}"></i>`).join("")}
 function setupPlay(ch,title,scene){
  show("play");$("playTitle").textContent=title;$("playScene").innerHTML=scene;
- $("coach").innerHTML=`<div class="fig" data-fig="${ch}" style="--w:92px"></div><div class="bub side-l" id="cbub"></div>`;mountFigs($("coach"));
+ $("coach").innerHTML=`<div class="fig" data-fig="${ch}" style="--w:108px"></div><div class="bub side-l" id="cbub"></div>`;mountFigs($("coach"));
 }
 function start(g,l){
  const ch=GAMES.k.some(x=>x.id===g)?"k":"c";curCh=ch;const meta=GAMES[ch].find(x=>x.id===g);
@@ -85,7 +85,7 @@ function finish(){
  const s=P.miss===0?3:P.miss<=2?2:1;S.stars[P.g+P.l]=Math.max(st(P.g,P.l),s);save();
  const c=CH[P.ch],next=P.l<2?P.l+1:null,g=P.g,l=P.l,newBoss=bossOpen()&&!S.seenBoss;
  show("end");$("endScene").innerHTML=SC.stage;
- $("endBox").innerHTML=`<div class="stars">${[0,1,2].map(i=>`<em style="animation-delay:${.15+i*.18}s">${i<s?"★":"☆"}</em>`).join("")}</div><h2>${s===3?"מושלם!":s===2?"כל הכבוד!":"עברת את השלב!"}</h2><div class="bub down" style="--tail:46%"></div><div class="fig" data-fig="${P.ch}" style="--w:130px"></div>
+ $("endBox").innerHTML=`<div class="stars">${[0,1,2].map(i=>`<em style="animation-delay:${.15+i*.18}s">${i<s?"★":"☆"}</em>`).join("")}</div><h2>${s===3?"מושלם!":s===2?"כל הכבוד!":"עברת את השלב!"}</h2><div class="bub down" style="--tail:46%"></div><div class="fig" data-fig="${P.ch}" style="--w:180px"></div>
  <div class="acts">${next!==null?`<button class="btn3d" id="nextLv">לשלב ${next+1}</button>`:""}${newBoss?`<button class="btn3d r" id="toBoss">נפתח: תמונה מהעבר!</button>`:""}<button class="btn3d w" id="again">שוב את השלב</button><button class="btn3d w" id="toTrack">חזרה למפה</button></div>`;
  mountFigs($("endBox"));
  talk($("endBox").querySelector(".bub"),P.ch,s===3?pick(c.ok):P.ch==="k"?"לא רע. בפעם הבאה – בלי טעויות, כמוני.":"עשינו את זה! רוצה לנסות להשיג שלושה כוכבים?");
@@ -138,9 +138,9 @@ function path(){
  const m=MAZE[P.l];P.res=[-1];dots();let prog=[],busy=false;
  const D={"↑":[-1,0],"↓":[1,0],"←":[0,-1],"→":[0,1]};
  const rock=(r,c)=>m.r.some(x=>x[0]===r&&x[1]===c);
- const draw=pos=>{let h="";for(let r=0;r<5;r++)for(let c=0;c<5;c++){const me=pos[0]===r&&pos[1]===c,go=m.g[0]===r&&m.g[1]===c;h+=`<div class="${rock(r,c)?"rock":""}">${me?"<b>ח</b>":go?"🥚":rock(r,c)?"🪨":""}</div>`}$("grid").innerHTML=h};
+ const draw=pos=>{let h="";for(let r=0;r<5;r++)for(let c=0;c<5;c++){const me=pos[0]===r&&pos[1]===c,go=m.g[0]===r&&m.g[1]===c;h+=`<div class="${rock(r,c)?"rock":""}">${me?`<img class="tok" src="${IMG.c}" alt="חביתוש">`:go?"🥚":rock(r,c)?"🪨":""}</div>`}$("grid").innerHTML=h};
  $("stage").innerHTML=`<div class="grid" id="grid"></div><div class="prg" id="prg"></div><div class="pad">${Object.keys(D).map(k=>`<button data-d="${k}" aria-label="חץ">${k}</button>`).join("")}</div><div class="row"><button class="btn3d w" id="undo">מחיקה</button><button class="btn3d" id="run">צא לדרך!</button></div>`;
- say("אני העיגול הצהוב! סדר לי חיצים עד הביצה, ואז לחץ \"צא לדרך\".");draw(m.s);
+ say("זה אני, למטה! סדר לי חיצים עד הביצה, ואז לחץ \"צא לדרך\".");draw(m.s);
  const pr=(hl=-1)=>$("prg").innerHTML=prog.map((x,i)=>`<span class="${i===hl?"run":""}">${x}</span>`).join("");
  $("stage").querySelectorAll(".pad button").forEach(b=>b.onclick=()=>{if(!busy&&prog.length<14){prog.push(b.dataset.d);pr();beep(true,.3)}});
  $("undo").onclick=()=>{if(!busy){prog.pop();pr()}};
@@ -181,7 +181,7 @@ function boss(){
 }
 function reward(){
  confetti(160);beep(true);anim(coachFig(),"hop");
- P.ch="c";$("coach").innerHTML=`<div class="fig" data-fig="c" style="--w:92px"></div><div class="bub side-l" id="cbub"></div>`;mountFigs($("coach"));
+ P.ch="c";$("coach").innerHTML=`<div class="fig" data-fig="c" style="--w:108px"></div><div class="bub side-l" id="cbub"></div>`;mountFigs($("coach"));
  say("וואו! התמונה מתעוררת לחיים! בוא נצפה ביחד!");
  $("stage").innerHTML=`<div class="reel" id="reel"><div><div style="font:30px 'Secular One'">▶ קטע מהארכיון</div><p style="margin:6px 0 0;color:#bbb;font-size:15px">כאן יתנגן קטע מקורי מארכיון כאן חינוכית</p></div><i class="bar" id="rbar"></i></div><div class="row" style="margin-top:14px"><button class="btn3d r" id="play">נגנו את הקטע</button></div><div class="row"><button class="btn3d w" id="toHome">הקטע נשמר באוסף · לבית</button></div>`;
  $("play").onclick=()=>{const r=$("reel");r.classList.add("playing");let w=0;const t=setInterval(()=>{w+=2;$("rbar").style.width=w+"%";if(w>=100){clearInterval(t);r.classList.remove("playing")}},120)};
